@@ -1,0 +1,29 @@
+# Python / uv
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Java / Maven
+target/
+*.class
+out/
+
+# Local IDE and tools
+.idea/
+*.iml
+.vscode/
+.ai/
+.claude/settings.local.json
+
+# OS and local secrets
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
