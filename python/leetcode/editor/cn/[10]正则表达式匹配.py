@@ -50,5 +50,27 @@
 # leetcode submit region begin(Prohibit modification and deletion)
 class Solution:
     def isMatch(self, s: str, p: str) -> bool:
-        
+        # dp[i][j] 表示 s 的前 i 个字符能否匹配 p 的前 j 个字符。
+        n, m = len(s), len(p)
+        dp = [[False] * (m + 1) for _ in range(n + 1)]
+        dp[0][0] = True
+
+        # 空字符串可以匹配 a*、a*b* 等模式。
+        for j in range(2, m + 1):
+            if p[j - 1] == '*':
+                dp[0][j] = dp[0][j - 2]
+
+        for i in range(1, n + 1):
+            for j in range(1, m + 1):
+                if p[j - 1] == '*':
+                    if j >= 2:
+                        # 匹配零次，直接忽略前一个字符与 *。
+                        dp[i][j] = dp[i][j - 2]
+                        # 匹配一次或多次，消费 s 的一个字符，保留当前模式。
+                        if p[j - 2] in (s[i - 1], '.'):
+                            dp[i][j] |= dp[i - 1][j]
+                elif p[j - 1] in (s[i - 1], '.'):
+                    dp[i][j] = dp[i - 1][j - 1]
+
+        return dp[n][m]
 # leetcode submit region end(Prohibit modification and deletion)

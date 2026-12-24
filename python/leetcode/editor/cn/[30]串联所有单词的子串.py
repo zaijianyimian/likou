@@ -56,8 +56,48 @@
 #  Related Topics 哈希表 字符串 滑动窗口 👍 1350 👎 0
 
 
+from typing import List
+
+
 # leetcode submit region begin(Prohibit modification and deletion)
 class Solution:
     def findSubstring(self, s: str, words: List[str]) -> List[int]:
-        
+        from collections import Counter, defaultdict
+
+        if not words or not words[0]:
+            return []
+
+        width, count = len(words[0]), len(words)
+        if len(s) < width * count:
+            return []
+
+        target = Counter(words)
+        ans = []
+        # 枚举单词起点的余数，每次以一个单词为单位滑动窗口。
+        for offset in range(width):
+            left = offset
+            used = 0
+            window = defaultdict(int)
+            for right in range(offset, len(s) - width + 1, width):
+                word = s[right:right + width]
+                if word not in target:
+                    window.clear()
+                    used = 0
+                    left = right + width
+                    continue
+
+                window[word] += 1
+                used += 1
+                # 当前单词出现过多时，从左侧移除单词直到恢复合法频次。
+                while window[word] > target[word]:
+                    removed = s[left:left + width]
+                    window[removed] -= 1
+                    used -= 1
+                    left += width
+
+                # 所有单词的频次均不超过目标，总数相等时必然完全匹配。
+                if used == count:
+                    ans.append(left)
+
+        return ans
 # leetcode submit region end(Prohibit modification and deletion)
